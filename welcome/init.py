@@ -101,6 +101,10 @@ neighborhood_all_results = {}
 
 # Functions ----------------------------------------------------------------
 
+# igv.js has no "rn8" id; UCSC hosts GRCr8 only as a GenArk assembly.
+IGV_GENOMES = {"rn8": "GCF_036323735.1"}
+
+
 def read_backed_h5ad(lpath):
     """Retry a damaged cached download once before falling back to another file."""
     local = Path(lpath.name())
