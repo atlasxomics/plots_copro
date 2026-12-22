@@ -25,7 +25,7 @@ if not coverage_track_groups:
 
 coverages_genome = w_select(
     label="Genome",
-    options=("hg38", "mm10", "rn6"),
+    options=("hg38", "mm10", "rn6", "rn8"),
     key="coverages_genome",
     default="hg38",
     appearance={"help_text": "Select reference genome."},
@@ -70,7 +70,7 @@ w_text_output(
 )
 
 opts: IGVOptions = {
-    "genome": coverages_genome.value,
+    "genome": IGV_GENOMES.get(coverages_genome.value, coverages_genome.value),
     "tracks": selected_tracks,
 }
 
